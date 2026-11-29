@@ -83,6 +83,11 @@ export const metasByCategory = (categoryId) =>
 
 // Blog yazılarının gösterim sırası (içerik content.blog.posts[slug] altında).
 export const BLOG_SLUGS = [
+  'aralik-2026-yem-piyasasi-tmo-arpa-dolar-kepek-stok',
+  'erzurum-ithal-bugday-kepegi-fiyatlari-tedarik',
+  'kars-pamuk-kuspesi-fiyatlari-tedarik',
+  'ithal-kepek-kuspe-vadeli-pesin-odeme-kosullari-maliyet',
+  'buyukbasta-gunluk-yem-miktari-hesaplama-canli-agirlik-rasyon',
   'ekim-2026-yem-fiyatlari-doviz-navlun-tmo-tedarik',
   'van-ithal-bugday-kepegi-fiyatlari-tedarik',
   'sivas-misir-kepegi-fiyatlari-tedarik',
