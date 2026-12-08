@@ -12,12 +12,16 @@ export default function BlogList() {
   const fmtDate = (iso) =>
     new Date(iso).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
 
+  // Bazı yazılar yalnızca tek dilde bulunur (ör. Suriye pazarı yazıları yalnızca
+  // Arapça). İçeriği seçili dilde olmayan slug'ları listeden ve JSON-LD'den düş.
+  const slugs = BLOG_SLUGS.filter((slug) => b.posts[slug])
+
   const blogJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: `${SITE.name} — ${b.title}`,
     url: `${SITE.url}/blog`,
-    blogPost: BLOG_SLUGS.map((slug) => {
+    blogPost: slugs.map((slug) => {
       const post = b.posts[slug]
       return {
         '@type': 'BlogPosting',
@@ -39,7 +43,7 @@ export default function BlogList() {
         </div>
 
         <div className="mt-12 space-y-6">
-          {BLOG_SLUGS.map((slug) => {
+          {slugs.map((slug) => {
             const post = b.posts[slug]
             return (
               <article

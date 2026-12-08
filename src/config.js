@@ -120,7 +120,30 @@ export const BLOG_SLUGS = [
   'kepek-nisasta-32',
   'hopa-lojistik',
   'kuspe-vs-atk',
+  // Yalnızca Arapça (Suriye pazarı) yazılar — bkz. AR_ONLY_SLUGS.
+  'suriye-nohut-toptan-halep-sam',
+  'suriye-mercimek-toptan-halep-sam',
+  'toptan-nohut-mercimek-suriye-alim-rehberi',
 ]
+
+// Yalnızca Arapça içeriği olan blog yazıları. Bu slug'lar için tr/en
+// content'te karşılık YOKTUR; bu yüzden:
+//  - BlogList yalnızca içeriği bulunan dilde listeler (diğer dillerde gizli),
+//  - prerender bu sayfaları Türkçe yerine Arapça (rtl) render eder,
+//  - LanguageContext bu yolları açan ziyaretçiyi otomatik Arapça'ya geçirir.
+export const AR_ONLY_SLUGS = [
+  'suriye-nohut-toptan-halep-sam',
+  'suriye-mercimek-toptan-halep-sam',
+  'toptan-nohut-mercimek-suriye-alim-rehberi',
+]
+
+export const AR_ONLY_SLUG_SET = new Set(AR_ONLY_SLUGS)
+
+// Bir /blog/<slug> yolu yalnızca Arapça bir yazıya mı ait?
+export const isArOnlyPath = (pathname = '') => {
+  const m = pathname.match(/^\/blog\/([^/]+)\/?$/)
+  return !!m && AR_ONLY_SLUG_SET.has(m[1])
+}
 
 // Dil koduna karşılık gelen Intl locale.
 export const INTL_LOCALE = { tr: 'tr-TR', en: 'en-US', ar: 'ar' }

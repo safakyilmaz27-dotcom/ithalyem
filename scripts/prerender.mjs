@@ -75,7 +75,7 @@ const base = template.slice(0, fbStart).trimEnd() + '\n' + template.slice(fbEnd)
 
 let count = 0
 for (const route of routes) {
-  const { html, head } = render(route.path)
+  const { html, head, lang } = render(route.path)
 
   // Regresyon koruması: gövdesiz veya başlıksız bir sayfa asla yayınlanmasın.
   if (!html.includes('<h1')) {
@@ -85,7 +85,13 @@ for (const route of routes) {
     throw new Error(`${route.path}: üretilen HTML beklenenden kısa (${html.length} byte).`)
   }
 
-  const page = base.replace(HEAD_SLOT, head).replace(HTML_SLOT, html)
+  let page = base.replace(HEAD_SLOT, head).replace(HTML_SLOT, html)
+
+  // Arapça render edilen sayfalarda (yalnızca Arapça blog yazıları) <html>
+  // etiketini rtl'ye çevir; böylece Googlebot ilk yanıtta doğru dil/yön görür.
+  if (lang === 'ar') {
+    page = page.replace('<html lang="tr">', '<html lang="ar" dir="rtl">')
+  }
 
   const outDir = route.path === '/' ? distDir : resolve(distDir, `.${route.path}`)
   mkdirSync(outDir, { recursive: true })

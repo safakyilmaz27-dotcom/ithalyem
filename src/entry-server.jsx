@@ -8,13 +8,18 @@ import { StaticRouter } from 'react-router'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App.jsx'
 import { LanguageProvider } from './i18n/LanguageContext'
+import { isArOnlyPath } from './config'
 
 export function render(url) {
   const helmetContext = {}
 
+  // Yalnızca Arapça içeriği olan yollar (Suriye pazarı yazıları) Türkçe yerine
+  // Arapça render edilir; diğer tüm route'lar varsayılan 'tr' ile üretilir.
+  const lang = isArOnlyPath(url) ? 'ar' : 'tr'
+
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
-      <LanguageProvider>
+      <LanguageProvider initialLang={lang}>
         <StaticRouter location={url}>
           <App />
         </StaticRouter>
@@ -36,5 +41,5 @@ export function render(url) {
         .join('\n    ')
     : ''
 
-  return { html, head }
+  return { html, head, lang }
 }

@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import tr from './content/tr'
 import en from './content/en'
 import ar from './content/ar'
+import { isArOnlyPath } from '../config'
 
 const CONTENT = { tr, en, ar }
 
@@ -17,14 +18,21 @@ const STORAGE_KEY = 'ithalyem_lang'
 
 const LanguageCtx = createContext(null)
 
-export function LanguageProvider({ children }) {
-  // Build sırasında (prerender) ve ilk client render'da her zaman 'tr' ile
-  // başlarız. Kayıtlı dil localStorage'dan mount sonrası okunur; böylece
-  // prerender edilmiş HTML ile ilk client render birebir eşleşir ve React
-  // hidrasyon uyuşmazlığı oluşmaz.
-  const [lang, setLangState] = useState('tr')
+export function LanguageProvider({ children, initialLang }) {
+  // Varsayılan olarak 'tr' ile başlarız; kayıtlı dil localStorage'dan mount
+  // sonrası okunur. İstisna: yalnızca Arapça içeriği olan bir /blog yolu
+  // (Suriye pazarı yazıları) açıldığında hem SSR hem ilk client render 'ar'
+  // olur — böylece prerender edilmiş Arapça HTML ile client birebir eşleşir
+  // (hidrasyon uyuşmazlığı olmaz) ve bu URL'ler her ziyaretçide Arapça açılır.
+  const [lang, setLangState] = useState(() => {
+    if (initialLang && CONTENT[initialLang]) return initialLang
+    if (typeof window !== 'undefined' && isArOnlyPath(window.location.pathname)) return 'ar'
+    return 'tr'
+  })
 
   useEffect(() => {
+    // Arapça'ya kilitli yollarda localStorage'daki başka bir dil geçersizdir.
+    if (isArOnlyPath(window.location.pathname)) return
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved && CONTENT[saved] && saved !== 'tr') setLangState(saved)
