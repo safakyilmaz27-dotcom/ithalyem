@@ -98,8 +98,27 @@ export default function ProductDetail() {
       />
 
       {/* Başlık şeridi */}
-      <header className="bg-gradient-to-br from-navy-800 to-brand-800 py-14 text-white sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <header className="relative overflow-hidden bg-gradient-to-br from-navy-800 to-brand-800 py-14 text-white sm:py-16">
+        {/* Nohut gibi videolu ürünlerde arka planda otomatik oynayan video */}
+        {meta.video && (
+          <>
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={meta.video}
+              poster={meta.image}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-br from-navy-900/85 to-brand-900/75"
+              aria-hidden="true"
+            />
+          </>
+        )}
+        <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <button
             onClick={() => navigate(-1)}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-slate-200 transition hover:text-white"
@@ -125,6 +144,18 @@ export default function ProductDetail() {
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-3">
           <div className="space-y-12 lg:col-span-2">
+            {/* Ürün görseli (videosuz görselli ürünler, ör. mercimek) */}
+            {meta.image && !meta.video && (
+              <figure className="-mt-4 overflow-hidden rounded-2xl border border-slate-200">
+                <img
+                  src={meta.image}
+                  alt={p.name}
+                  loading="lazy"
+                  className="w-full object-cover"
+                />
+              </figure>
+            )}
+
             {/* Ürün tanıtım metni (H2'li gövde). Google'ın ilk yanıtta gördüğü
                 asıl içerik burasıdır; analiz tablosunun üstünde yer alır. */}
             {ps?.body && <RichText blocks={ps.body} />}

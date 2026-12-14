@@ -29,12 +29,18 @@ export const PRODUCT_META = [
   { id: 'pamuk-kuspesi', slug: 'pamuk-yagi-kuspesi', category: 'hayvan-yemleri', hideAnalysis: false },
   { id: 'atk-36', slug: 'atk-36', category: 'hayvan-yemleri', hideAnalysis: false },
   { id: 'ddgs', slug: 'ddgs', category: 'hayvan-yemleri', hideAnalysis: false },
+  { id: 'nohut', slug: 'nohut', category: 'bakliyat', hideAnalysis: true,
+    image: '/urunler/nohut.jpg', video: '/urunler/nohut-video.mp4' },
+  { id: 'kirmizi-mercimek', slug: 'kirmizi-mercimek', category: 'bakliyat', hideAnalysis: true,
+    image: '/urunler/kirmizi-mercimek.jpg' },
+  { id: 'yesil-mercimek', slug: 'yesil-mercimek', category: 'bakliyat', hideAnalysis: true,
+    image: '/urunler/yesil-mercimek.jpg' },
   { id: 'findik-kabugu', slug: 'findik-kabugu', category: 'kabuk-urunleri', hideAnalysis: true },
   { id: 'nar-kabugu', slug: 'nar-kabugu', category: 'kabuk-urunleri', hideAnalysis: true },
 ]
 
 // Kategori sırası (başlık/açıklama content'te).
-export const CATEGORY_IDS = ['hayvan-yemleri', 'kabuk-urunleri']
+export const CATEGORY_IDS = ['hayvan-yemleri', 'bakliyat', 'kabuk-urunleri']
 
 // Lojistikte hizmet verilen il anahtarları (isimler content.cities.names'te).
 export const SERVICE_CITY_KEYS = [

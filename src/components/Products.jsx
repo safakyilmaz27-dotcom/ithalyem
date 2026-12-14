@@ -6,6 +6,17 @@ import { useLang } from '../i18n/LanguageContext'
 function ProductCard({ meta, p, labels }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-xl">
+      {/* Ürün görseli (varsa) */}
+      {meta.image && (
+        <Link to={`/urunler/${meta.slug}`} className="block aspect-[4/3] w-full overflow-hidden bg-slate-100">
+          <img
+            src={meta.image}
+            alt={p.name}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-300 hover:scale-105"
+          />
+        </Link>
+      )}
       {/* Üst başlık şeridi */}
       <div className="relative bg-gradient-to-br from-navy-800 to-forest-800 px-6 py-6">
         <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
