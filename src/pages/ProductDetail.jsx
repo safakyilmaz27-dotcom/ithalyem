@@ -98,7 +98,13 @@ export default function ProductDetail() {
       />
 
       {/* Başlık şeridi */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-navy-800 to-brand-800 py-14 text-white sm:py-16">
+      <header
+        className={`relative flex flex-col overflow-hidden bg-gradient-to-br from-navy-800 to-brand-800 text-white ${
+          meta.video
+            ? 'min-h-[70vh] justify-end py-10 sm:min-h-[80vh] sm:py-14'
+            : 'py-14 sm:py-16'
+        }`}
+      >
         {/* Nohut gibi videolu ürünlerde arka planda otomatik oynayan video */}
         {meta.video && (
           <>
@@ -113,7 +119,7 @@ export default function ProductDetail() {
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-br from-navy-900/85 to-brand-900/75"
+              className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/45 to-navy-900/20"
               aria-hidden="true"
             />
           </>
